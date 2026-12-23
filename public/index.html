@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111e25"><title>Sky Window — Earth &amp; evening skies</title><link rel="stylesheet" href="/styles.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header class="shell top"><a class="brand" href="/"><span class="mark" aria-hidden="true">◉</span> sky<span>window</span></a><button id="toggle" class="outline" aria-controls="inspector" aria-expanded="false">Request Inspector <span id="count">0</span></button></header>
+<main class="shell">
+<section class="intro"><div><p class="eyebrow">EARTH OBSERVATION · LOCAL WEATHER</p><h1>Look up. Look closer.</h1><p class="muted">See Earth from space and find a promising window to watch the evening sky.</p></div><div class="controls"><label for="city">Choose your city</label><div><select id="city"><option value="trichy">Tiruchirappalli</option><option value="chennai">Chennai</option><option value="coimbatore">Coimbatore</option><option value="bengaluru">Bengaluru</option><option value="mumbai">Mumbai</option><option value="delhi">New Delhi</option></select><button id="refresh">Refresh</button></div></div></section>
+<p id="status" role="status" aria-live="polite">Connecting to data sources…</p>
+<section class="dashboard">
+<article class="panel">
+<div class="heading"><div><p class="eyebrow">01 / THE GLOBAL VIEW</p><h2>Earth from space</h2></div><span class="source">NASA EPIC</span></div>
+<div class="earth"><img id="earth-image" alt="NASA DSCOVR satellite image of the full Earth" hidden><span id="earth-placeholder">Waiting for satellite imagery…</span></div>
+<div class="metrics"><div><small>Image captured (UTC)</small><strong id="captured">—</strong></div><div><small>Image center</small><strong id="center">—</strong></div></div>
+<p class="note">Latest available archive observation, not a live camera. Image credit: <a href="https://epic.gsfc.nasa.gov/" target="_blank" rel="noreferrer">NASA EPIC Team</a>.</p>
+</article>
+<article class="panel"><div class="heading"><div><p class="eyebrow">02 / THE LOCAL VIEW</p><h2 id="weather-title">Evening outlook</h2></div><span class="source">OPEN-METEO</span></div>
+<div class="metrics weather-metrics"><div><small>Temperature</small><strong id="temp">—</strong></div><div><small>Cloud cover</small><strong id="cloud">—</strong></div><div><small>Sunset (IST)</small><strong id="sunset">—</strong></div></div>
+<div class="best"><div><small>Lowest cloud + rain potential</small><h3 id="best">—</h3></div><span id="best-detail"></span></div>
+<p class="note" id="date">Upcoming after-sunset forecast · IST</p><div id="hours" class="hours"></div><div class="legend"><span>● Cloud cover</span><span>Rain chance · Temperature</span></div>
+<p class="note">Planning estimate only: cloud and rain do not guarantee visibility. Moonlight and light pollution matter too. Forecast by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>.</p>
+</article></section>
+<section id="inspector" class="panel inspector" hidden><div class="heading"><div><p class="eyebrow">SECURE BY DESIGN</p><h2>Request Inspector</h2><p class="muted">Real upstream call metadata. No raw credentials, URLs or error payloads.</p></div><button id="close" class="outline">Close</button></div>
+<div class="flow"><div><strong>Browser</strong><small id="path">GET /api/sky</small></div><span>→</span><div class="secure"><strong>Our server</strong><small>Credentials stay here</small></div><span>→</span><div><strong>External APIs</strong><small>NASA + Open-Meteo</small></div></div>
+<div id="requests" class="requests"></div>
+<div class="leak"><div><h3>Leak check</h3><p class="note" id="server-check">Waiting for server response.</p><p id="check-result" class="note" role="status">Scan the actual browser-visible JSON, HTML, JavaScript and CSS for common credential patterns.</p></div><button id="scan" disabled>Run leak check</button></div><p class="note">The scan is a diagnostic, not a complete security audit. The server separately checks for its exact key. Earth archive images are public and require no credentials.</p></section>
+<footer>Sky Window <span>Find the Leak · server-side data integration</span></footer>
+</main></body></html>

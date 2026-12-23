@@ -1,0 +1,12 @@
+{
+  "name": "sky-window",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": "22.x"},
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local server.js",
+    "build": "node --check api/sky.js && node --check lib/sky.js && node --check public/app.js && node --check server.js",
+    "test": "node --test"
+  }
+}
